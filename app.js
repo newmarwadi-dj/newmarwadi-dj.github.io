@@ -9,7 +9,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.hidden = true;
-    }, 2600);
+    }, 2500);
   }
 
   async function copyText(text, label) {
@@ -33,7 +33,24 @@
     }
   }
 
-  // 1. Scroll progress bar
+  // Mobile menu drawer
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.hidden;
+      mobileDrawer.hidden = !open;
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.hidden = true;
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Scroll progress
   const scrollBar = document.getElementById('scrollProgress');
   function updateScrollBar() {
     if (!scrollBar) return;
@@ -44,56 +61,70 @@
   window.addEventListener('scroll', updateScrollBar, { passive: true });
   updateScrollBar();
 
-  // 2. Floating Gold Particles Canvas
-  const canvas = document.getElementById('goldParticles');
+  // Rotating hero italic serif word
+  const rotatingWord = document.getElementById('rotatingWord');
+  const words = ['shaadi.', 'sangeet.', 'mandap.', 'baraat.'];
+  let wordIdx = 0;
+  if (rotatingWord) {
+    setInterval(() => {
+      rotatingWord.classList.add('swap');
+      setTimeout(() => {
+        wordIdx = (wordIdx + 1) % words.length;
+        rotatingWord.textContent = words[wordIdx];
+        rotatingWord.classList.remove('swap');
+      }, 240);
+    }, 2400);
+  }
+
+  // Subtle ambient particles
+  const canvas = document.getElementById('ambientCanvas');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (canvas && !reducedMotion) {
     const ctx = canvas.getContext('2d');
-    const particles = [];
-    const COUNT = 38;
+    const dots = [];
+    const COUNT = 28;
 
-    function resizeCanvas() {
+    function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas, { passive: true });
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
 
     for (let i = 0; i < COUNT; i += 1) {
-      particles.push({
+      dots.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 1.2 + Math.random() * 2.4,
-        vy: 0.25 + Math.random() * 0.55,
-        vx: (Math.random() - 0.5) * 0.35,
-        alpha: 0.25 + Math.random() * 0.55,
-        hue: Math.random() > 0.25 ? '245, 197, 99' : '255, 95, 135'
+        r: 1 + Math.random() * 1.8,
+        vy: 0.18 + Math.random() * 0.4,
+        vx: (Math.random() - 0.5) * 0.25,
+        a: 0.15 + Math.random() * 0.4,
+        rgb: Math.random() > 0.45 ? '167, 139, 250' : '245, 185, 71'
       });
     }
 
-    function drawParticles() {
+    function tick() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p) => {
-        p.y -= p.vy;
-        p.x += p.vx;
-        if (p.y < -10) {
-          p.y = canvas.height + 10;
-          p.x = Math.random() * canvas.width;
+      dots.forEach((d) => {
+        d.y -= d.vy;
+        d.x += d.vx;
+        if (d.y < -8) {
+          d.y = canvas.height + 8;
+          d.x = Math.random() * canvas.width;
         }
-        if (p.x < -10) p.x = canvas.width + 10;
-        if (p.x > canvas.width + 10) p.x = -10;
-
+        if (d.x < -8) d.x = canvas.width + 8;
+        if (d.x > canvas.width + 8) d.x = -8;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.hue}, ${p.alpha})`;
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${d.rgb}, ${d.a})`;
         ctx.fill();
       });
-      requestAnimationFrame(drawParticles);
+      requestAnimationFrame(tick);
     }
-    requestAnimationFrame(drawParticles);
+    requestAnimationFrame(tick);
   }
 
-  // 3. Staggered Scroll Reveal
+  // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reducedMotion) {
     const io = new IntersectionObserver(
@@ -107,14 +138,14 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. 3D Tilt Cards with Gold Specular Glare
+  // 3D Tilt cards
   if (!reducedMotion) {
     document.querySelectorAll('.tilt-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
@@ -122,11 +153,11 @@
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        const rx = ((y / rect.height) - 0.5) * -9;
-        const ry = ((x / rect.width) - 0.5) * 9;
+        const rx = ((y / rect.height) - 0.5) * -7;
+        const ry = ((x / rect.width) - 0.5) * 7;
         card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
         card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
       });
       card.addEventListener('pointerleave', () => {
         card.style.transform = '';
@@ -134,147 +165,135 @@
     });
   }
 
-  // 5. DJ Beat Pulse Toggle & Web Audio Synth Beat Preview
-  const beatToggle = document.getElementById('beatToggle');
-  if (beatToggle) {
-    beatToggle.addEventListener('click', () => {
-      const paused = document.body.classList.toggle('beat-off');
-      beatToggle.classList.toggle('paused', paused);
-      beatToggle.setAttribute('aria-pressed', String(!paused));
-      showToast(paused ? 'DJ Beat Pulse paused' : 'DJ Beat Pulse active');
+  // Demo card interactive tabs
+  const demoTabs = document.querySelectorAll('.demo-tab');
+  const demoImg = document.getElementById('demoPreviewImg');
+  const demoCaption = document.getElementById('demoPreviewCaption');
+  demoTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      demoTabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      if (demoImg && tab.dataset.img) demoImg.src = tab.dataset.img;
+      if (demoCaption && tab.dataset.caption) demoCaption.textContent = tab.dataset.caption;
     });
-  }
+  });
 
+  // Web Audio DJ beat pulse preview
   const soundBtn = document.getElementById('soundBtn');
-  const heroFrame = document.getElementById('heroFrame');
+  const soundBtnLabel = document.getElementById('soundBtnLabel');
   let audioCtx = null;
-  let beatInterval = null;
-  let isPlayingBeat = false;
+  let beatTimer = null;
+  let isPlaying = false;
   let step = 0;
 
-  function triggerKickAndDhol() {
+  function playStep() {
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
-
-    // Punchy DJ Kick on beats 0 & 2
     if (step % 2 === 0) {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(135, now);
+      osc.frequency.setValueAtTime(132, now);
       osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
-      gain.gain.setValueAtTime(0.45, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      gain.gain.setValueAtTime(0.4, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
       osc.connect(gain).connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.21);
-
-      if (heroFrame && !reducedMotion) {
-        heroFrame.style.boxShadow = '0 22px 54px rgba(0, 0, 0, 0.55), 0 0 42px rgba(255, 95, 135, 0.45)';
-        setTimeout(() => {
-          heroFrame.style.boxShadow = '';
-        }, 160);
-      }
+      osc.stop(now + 0.2);
     }
-
-    // Festive Marwadi synth pluck accent
     const notes = [293.66, 349.23, 392.0, 440.0];
     const pluck = audioCtx.createOscillator();
     const pGain = audioCtx.createGain();
     pluck.type = 'triangle';
     pluck.frequency.setValueAtTime(notes[step % notes.length], now);
-    pGain.gain.setValueAtTime(0.11, now);
-    pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    pGain.gain.setValueAtTime(0.09, now);
+    pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
     pluck.connect(pGain).connect(audioCtx.destination);
     pluck.start(now);
-    pluck.stop(now + 0.15);
-
+    pluck.stop(now + 0.14);
     step += 1;
   }
 
-  function stopBeatPreview() {
-    isPlayingBeat = false;
-    clearInterval(beatInterval);
-    beatInterval = null;
+  function stopBeat() {
+    isPlaying = false;
+    clearInterval(beatTimer);
+    beatTimer = null;
     if (soundBtn) {
       soundBtn.classList.remove('playing');
-      soundBtn.textContent = '▶ Play Beat';
       soundBtn.setAttribute('aria-pressed', 'false');
     }
+    if (soundBtnLabel) soundBtnLabel.textContent = 'Play Vibe';
   }
 
   if (soundBtn) {
     soundBtn.addEventListener('click', async () => {
-      if (isPlayingBeat) {
-        stopBeatPreview();
-        showToast('DJ Beat Preview stopped');
+      if (isPlaying) {
+        stopBeat();
+        showToast('DJ Vibe paused');
         return;
       }
       try {
         const AudioCtor = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtor) {
-          showToast('Audio preview unsupported on this browser');
+          showToast('Audio preview unsupported');
           return;
         }
         if (!audioCtx) audioCtx = new AudioCtor();
         if (audioCtx.state === 'suspended') await audioCtx.resume();
-        isPlayingBeat = true;
+        isPlaying = true;
         soundBtn.classList.add('playing');
-        soundBtn.textContent = '❚❚ Stop Beat';
         soundBtn.setAttribute('aria-pressed', 'true');
-        triggerKickAndDhol();
-        beatInterval = setInterval(triggerKickAndDhol, 260);
-        showToast('DJ Beat Preview playing!');
+        if (soundBtnLabel) soundBtnLabel.textContent = 'Stop Vibe';
+        playStep();
+        beatTimer = setInterval(playStep, 260);
+        showToast('DJ Vibe playing!');
       } catch {
-        stopBeatPreview();
-        showToast('Tap again to enable audio');
+        stopBeat();
       }
     });
   }
 
-  // 6. Copy contact numbers
+  // Copy buttons
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      copyText(btn.dataset.copy || '', btn.dataset.label || 'Number copied');
+      copyText(btn.dataset.copy || '', btn.dataset.label || 'Copied');
     });
   });
 
-  // 7. Gallery filter tabs
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryItems = document.querySelectorAll('.gallery-item');
-
+  // Gallery filter
+  const filterBtns = document.querySelectorAll('.filter-chip');
+  const galleryCards = document.querySelectorAll('.gallery-card');
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       const target = btn.dataset.filter;
-      galleryItems.forEach((item) => {
-        const match = target === 'all' || item.dataset.category === target;
-        item.hidden = !match;
+      galleryCards.forEach((card) => {
+        card.hidden = !(target === 'all' || card.dataset.category === target);
       });
     });
   });
 
-  // 8. Photo Lightbox modal
+  // Lightbox
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbTitle = document.getElementById('lbTitle');
   const lbDesc = document.getElementById('lbDesc');
   const lbClose = document.getElementById('lbClose');
-  const lbBackdrop = lightbox ? lightbox.querySelector('.lightbox-backdrop') : null;
+  const lbBackdrop = lightbox ? lightbox.querySelector('.modal-backdrop') : null;
 
   function closeLightbox() {
     if (lightbox) lightbox.hidden = true;
   }
 
-  galleryItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      const img = item.querySelector('img');
+  galleryCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img');
       if (!img || !lightbox) return;
       lbImg.src = img.src;
       lbImg.alt = img.alt;
-      lbTitle.textContent = item.dataset.title || '';
-      lbDesc.textContent = item.dataset.desc || '';
+      lbTitle.textContent = card.dataset.title || '';
+      lbDesc.textContent = card.dataset.desc || '';
       lightbox.hidden = false;
     });
   });
@@ -282,7 +301,7 @@
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
 
-  // 9. Reel Showcase Modal + Quick Book Pre-fill
+  // Reel modal
   const reelModal = document.getElementById('reelModal');
   const rmImg = document.getElementById('rmImg');
   const rmTag = document.getElementById('rmTag');
@@ -291,10 +310,10 @@
   const rmClose = document.getElementById('rmClose');
   const rmBackdrop = document.getElementById('rmBackdrop');
   const rmBookBtn = document.getElementById('rmBookBtn');
-  let selectedReelService = '';
-  let selectedReelProgram = '';
+  let selectedService = '';
+  let selectedProgram = '';
 
-  function closeReelModal() {
+  function closeReel() {
     if (reelModal) reelModal.hidden = true;
   }
 
@@ -303,11 +322,11 @@
       if (!reelModal) return;
       rmImg.src = card.dataset.reelImg || '';
       rmImg.alt = card.dataset.reelTitle || '';
-      rmTag.textContent = card.dataset.reelTag || 'REEL PREVIEW';
+      rmTag.textContent = card.dataset.reelTag || 'REEL';
       rmTitle.textContent = card.dataset.reelTitle || '';
       rmDesc.textContent = card.dataset.reelDesc || '';
-      selectedReelService = card.dataset.reelService || '';
-      selectedReelProgram = card.dataset.reelProgram || '';
+      selectedService = card.dataset.reelService || '';
+      selectedProgram = card.dataset.reelProgram || '';
       reelModal.hidden = false;
     });
   });
@@ -316,26 +335,26 @@
     rmBookBtn.addEventListener('click', () => {
       const serviceSelect = document.getElementById('serviceType');
       const programSelect = document.getElementById('eventType');
-      if (serviceSelect && selectedReelService) serviceSelect.value = selectedReelService;
-      if (programSelect && selectedReelProgram) programSelect.value = selectedReelProgram;
-      closeReelModal();
-      const bookingSection = document.getElementById('booking');
-      if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+      if (serviceSelect && selectedService) serviceSelect.value = selectedService;
+      if (programSelect && selectedProgram) programSelect.value = selectedProgram;
+      closeReel();
+      const bookingEl = document.getElementById('booking');
+      if (bookingEl) bookingEl.scrollIntoView({ behavior: 'smooth' });
       showToast('Setup booking form me select ho gaya!');
     });
   }
 
-  if (rmClose) rmClose.addEventListener('click', closeReelModal);
-  if (rmBackdrop) rmBackdrop.addEventListener('click', closeReelModal);
+  if (rmClose) rmClose.addEventListener('click', closeReel);
+  if (rmBackdrop) rmBackdrop.addEventListener('click', closeReel);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeLightbox();
-      closeReelModal();
+      closeReel();
     }
   });
 
-  // 10. Booking message generator
+  // Booking form
   const bookingForm = document.getElementById('bookingForm');
   const bookingResult = document.getElementById('bookingResult');
   const messagePreview = document.getElementById('messagePreview');
