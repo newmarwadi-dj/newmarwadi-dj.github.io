@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>New Marwadi DJ Event &amp; Chouhan Decoration | Wedding Booking</title>
+  <title>New Marwadi DJ Event &amp; Chouhan Decoration | Royal Wedding Booking</title>
   <meta name="description" content="Har shaadi ek sapna hoti hai, aur use sach karna hamara kaam! Chouhan Decoration & New Marwadi DJ Event — Apni wedding dates aaj hi book karein." />
+  <meta property="og:title" content="New Marwadi DJ Event & Chouhan Decoration" />
+  <meta property="og:description" content="Shaahi phoolon aur lights se sajega aapka mandap, aur New Marwadi DJ ki beats par jhoomega har mehmaan." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Gold Particles Canvas & Ambient Glow -->
+  <canvas id="goldParticles" class="particles-canvas" aria-hidden="true"></canvas>
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- Top Sticky Header -->
@@ -23,19 +31,30 @@
           <small>&amp; Chouhan Decoration</small>
         </span>
       </a>
+
       <nav class="nav-links" aria-label="Primary">
         <a href="#services">Services</a>
+        <a href="#reels">Reels</a>
         <a href="#gallery">Gallery</a>
         <a href="#booking">Book Date</a>
       </nav>
-      <a href="https://instagram.com/newmarwadi_dj" target="_blank" rel="noopener noreferrer" class="ig-pill">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-        </svg>
-        <span>@newmarwadi_dj</span>
-      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="beatToggle" class="beat-pill" aria-pressed="true" title="Toggle DJ Beat Pulse">
+          <span class="eq-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="beat-label">DJ Pulse</span>
+        </button>
+        <a href="https://instagram.com/newmarwadi_dj" target="_blank" rel="noopener noreferrer" class="ig-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@newmarwadi_dj</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -43,9 +62,10 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy reveal">
           <div class="royal-badge">
-            <span>✦ Shaahi Wedding Events &amp; Sound ✦</span>
+            <span class="pulse-dot"></span>
+            <span>Shaahi Wedding Events &amp; Circular Truss DJ</span>
           </div>
           <h1>Har Shaadi Ek Sapna Hoti Hai, Aur Use Sach Karna Hamara Kaam!</h1>
           <p class="hero-lead">
@@ -54,9 +74,20 @@
           </p>
           <p class="hero-sub">Apni wedding dates book karne ke liye aaj hi sampark karein!</p>
 
-          <!-- Instant Contact Cards -->
+          <!-- Live DJ Beat Visualizer Strip -->
+          <div class="dj-beat-strip" id="djBeatStrip">
+            <div class="beat-ring" aria-hidden="true"></div>
+            <div class="beat-meta">
+              <strong>Live Wedding Sound &amp; Truss Vibe</strong>
+              <small>Tap karke DJ Beat Pulse &amp; Synth Bass preview karein</small>
+            </div>
+            <button type="button" id="soundBtn" class="btn-sound" aria-pressed="false">▶ Play Beat</button>
+          </div>
+
+          <!-- Instant Contact Cards with 3D Tilt -->
           <div class="contact-cards">
-            <article class="contact-card dj-card">
+            <article class="contact-card dj-card tilt-card">
+              <div class="tilt-glare" aria-hidden="true"></div>
               <div class="card-tag">Sound &amp; Beats</div>
               <h2>New Marwadi DJ Event</h2>
               <p class="person-name">Contact: <strong>Sabir</strong></p>
@@ -72,7 +103,8 @@
               </div>
             </article>
 
-            <article class="contact-card decor-card">
+            <article class="contact-card decor-card tilt-card">
+              <div class="tilt-glare" aria-hidden="true"></div>
               <div class="card-tag">Mandap &amp; Flowers</div>
               <h2>Chouhan Decoration</h2>
               <p class="person-name">Contact: <strong>Sikandra</strong></p>
@@ -90,10 +122,14 @@
           </div>
         </div>
 
-        <!-- Hero Visual Showcase -->
-        <div class="hero-visual">
-          <div class="jharokha-frame">
+        <!-- Hero Visual 3D Showcase -->
+        <div class="hero-visual reveal" data-delay="140">
+          <div class="jharokha-frame tilt-card beat-reactive" id="heroFrame">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <img src="images/dj-truss-gold.jpg" alt="New Marwadi DJ Circular Truss &amp; Sound Setup" class="hero-img" />
+            <div class="hero-eq-overlay" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
             <div class="frame-caption">
               <span>New Marwadi DJ &amp; Chouhan Decoration</span>
               <strong>Season 2026–27 Bookings Open</strong>
@@ -103,9 +139,31 @@
             <span class="stat-dot"></span>
             <div>
               <strong>Complete Wedding Combo</strong>
-              <small>DJ + Phool Decoration + Lights</small>
+              <small>Circular DJ Truss + Mandap Flowers + Lights</small>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Ribbon -->
+    <section class="highlights-bar reveal">
+      <div class="container highlights-grid">
+        <div class="hl-item">
+          <strong>Circular Truss</strong>
+          <span>360° Moving Head &amp; Beam Lights</span>
+        </div>
+        <div class="hl-item">
+          <strong>Shaahi Mandap</strong>
+          <span>Fresh Flowers, Drapes &amp; Jaimala Stage</span>
+        </div>
+        <div class="hl-item">
+          <strong>DJ + Decor Combo</strong>
+          <span>Ek Saath Complete Wedding Setup</span>
+        </div>
+        <div class="hl-item">
+          <strong>Instant Booking</strong>
+          <span>Direct Call &amp; WhatsApp Confirmation</span>
         </div>
       </div>
     </section>
@@ -113,54 +171,148 @@
     <!-- Services Section -->
     <section id="services" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Hamari Sevaayein</span>
           <h2>Royal Decoration &amp; High-Energy DJ Setup</h2>
           <p>Shaadi, Sangeet, Baraat aur Reception — har rasam ke liye shandaar intezaam.</p>
         </div>
 
         <div class="services-grid">
-          <div class="service-box">
+          <div class="service-box tilt-card reveal" data-delay="0">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <div class="service-icon">💐</div>
             <h3>Shaahi Mandap &amp; Stage</h3>
-            <p>Taaza phoolon, velvet drapes aur royal chandeliers se saja hua dream wedding mandap aur stage.</p>
+            <p>Taaza phoolon, velvet royal chairs aur rich drapes se saja hua dream jaimala stage aur mandap.</p>
           </div>
-          <div class="service-box">
+          <div class="service-box tilt-card reveal" data-delay="90">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <div class="service-icon">🎧</div>
             <h3>New Marwadi DJ Beats</h3>
-            <p>Crystal-clear bass, Marwadi folk se lekar Bollywood dance hits tak — har mehmaan jhoom uthega.</p>
+            <p>Powerful bass, Marwadi folk se lekar Bollywood dance hits tak — har mehmaan jhoom uthega.</p>
           </div>
-          <div class="service-box">
+          <div class="service-box tilt-card reveal" data-delay="180">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <div class="service-icon">✨</div>
-            <h3>Grand Entry &amp; Lighting</h3>
-            <p>Floral entrance gate, LED truss lighting, cold pyros aur baraat special mobile light setup.</p>
+            <h3>Circular Truss &amp; Entrance</h3>
+            <p>Round LED truss rig, sharp beam lights, chandeliers aur floral entrance gate ka grand setup.</p>
           </div>
-          <div class="service-box">
+          <div class="service-box tilt-card reveal" data-delay="270">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <div class="service-icon">🪔</div>
             <h3>Haldi, Mehndi &amp; Sangeet</h3>
-            <p>Har function ke theme ke hisaab se vibrant genda phool, umbrellas aur custom sound setup.</p>
+            <p>Har function ke theme ke hisaab se vibrant decoration, seating aur custom DJ lighting setup.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Photo / Video Gallery Section -->
-    <section id="gallery" class="section gallery-section">
+    <!-- Instagram Reels / Video Showcase Section -->
+    <section id="reels" class="section reels-section">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Work Showcase</span>
-          <h2>Photo &amp; Event Gallery</h2>
-          <p>Dekhiye hamare royal mandap decoration, floral gates aur DJ lighting setups ki jhalak.</p>
+        <div class="section-head reveal">
+          <span class="eyebrow">Instagram Reels Showcase</span>
+          <h2>Live Events &amp; Reels Highlights</h2>
+          <p>Kisi bhi reel card par tap karein — setup preview dekhein aur seedha book karein.</p>
         </div>
 
-        <div class="gallery-filters" role="tablist" aria-label="Gallery Categories">
+        <div class="reels-grid">
+          <article class="reel-card tilt-card reveal" data-delay="0"
+            data-reel-title="Circular Truss Purple Night Vibe"
+            data-reel-tag="New Marwadi DJ Event"
+            data-reel-service="New Marwadi DJ Event (Sabir)"
+            data-reel-program="Baraat &amp; Sangeet"
+            data-reel-img="images/dj-truss-purple.jpg"
+            data-reel-desc="Round double-ring DJ truss with purple moving beams, live DJ console aur high-voltage sangeet night sound.">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <img src="images/dj-truss-purple.jpg" alt="Circular Truss Purple Night Reel" loading="lazy" />
+            <div class="reel-scrim"></div>
+            <span class="reel-badge">REEL ✦ DJ NIGHT</span>
+            <div class="reel-play-btn" aria-hidden="true">▶</div>
+            <div class="reel-info">
+              <div class="reel-eq" aria-hidden="true"><i></i><i></i><i></i></div>
+              <strong>Circular Truss Purple Night</strong>
+              <small>@newmarwadi_dj • Sangeet &amp; DJ</small>
+            </div>
+          </article>
+
+          <article class="reel-card tilt-card reveal" data-delay="90"
+            data-reel-title="Royal Jaimala &amp; Velvet Stage"
+            data-reel-tag="Chouhan Decoration"
+            data-reel-service="Chouhan Decoration (Sikandra)"
+            data-reel-program="Shaadi / Wedding"
+            data-reel-img="images/jaimala-stage-real.jpg"
+            data-reel-desc="Shaahi dual velvet chairs, floral hanging chandeliers aur royal crimson-purple drapes ke saath wedding stage.">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <img src="images/jaimala-stage-real.jpg" alt="Royal Jaimala Stage Reel" class="pos-stage" loading="lazy" />
+            <div class="reel-scrim"></div>
+            <span class="reel-badge">REEL ✦ JAIMALA</span>
+            <div class="reel-play-btn" aria-hidden="true">▶</div>
+            <div class="reel-info">
+              <div class="reel-eq" aria-hidden="true"><i></i><i></i><i></i></div>
+              <strong>Royal Jaimala &amp; Stage</strong>
+              <small>Chouhan Decoration • Shaadi</small>
+            </div>
+          </article>
+
+          <article class="reel-card tilt-card reveal" data-delay="180"
+            data-reel-title="Golden Beam Truss &amp; Console"
+            data-reel-tag="New Marwadi DJ Event"
+            data-reel-service="Dono (New Marwadi DJ + Chouhan Decoration)"
+            data-reel-program="Baraat &amp; Sangeet"
+            data-reel-img="images/dj-truss-gold.jpg"
+            data-reel-desc="Warm golden-red beam effects aur circular truss setup — har Marwadi aur Bollywood track par non-stop dance.">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <img src="images/dj-truss-gold.jpg" alt="Golden Beam Truss Reel" loading="lazy" />
+            <div class="reel-scrim"></div>
+            <span class="reel-badge">REEL ✦ TRUSS RIG</span>
+            <div class="reel-play-btn" aria-hidden="true">▶</div>
+            <div class="reel-info">
+              <div class="reel-eq" aria-hidden="true"><i></i><i></i><i></i></div>
+              <strong>Golden Beam Truss Setup</strong>
+              <small>@newmarwadi_dj • Live Console</small>
+            </div>
+          </article>
+
+          <article class="reel-card tilt-card reveal" data-delay="270"
+            data-reel-title="Shaahi Phoolon Ka Swagat Gate"
+            data-reel-tag="Chouhan Decoration"
+            data-reel-service="Chouhan Decoration (Sikandra)"
+            data-reel-program="Shaadi / Wedding"
+            data-reel-img="images/floral-gate-real.jpg"
+            data-reel-desc="Mehmaano ke swagat ke liye taaza phoolon, hanging jhoomar aur shaahi red-white drapes se saja entrance gate.">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <img src="images/floral-gate-real.jpg" alt="Shaahi Entrance Gate Reel" class="pos-gate" loading="lazy" />
+            <div class="reel-scrim"></div>
+            <span class="reel-badge">REEL ✦ ENTRANCE</span>
+            <div class="reel-play-btn" aria-hidden="true">▶</div>
+            <div class="reel-info">
+              <div class="reel-eq" aria-hidden="true"><i></i><i></i><i></i></div>
+              <strong>Shaahi Entrance Gate</strong>
+              <small>Chouhan Decoration • Floral</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Work Showcase</span>
+          <h2>Photo &amp; Setup Gallery</h2>
+          <p>Category chunein aur kisi bhi photo par tap karke full view dekhein.</p>
+        </div>
+
+        <div class="gallery-filters reveal" role="tablist" aria-label="Gallery Categories">
           <button type="button" class="filter-btn active" data-filter="all">All Highlights</button>
           <button type="button" class="filter-btn" data-filter="decor">Mandap &amp; Flowers</button>
           <button type="button" class="filter-btn" data-filter="dj">DJ &amp; Lights</button>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
-          <figure class="gallery-item" data-category="decor" data-title="Royal Jaimala &amp; Reception Stage" data-desc="Chouhan Decoration — Shaahi velvet chairs, taaza phoolon aur vibrant drapes se saja wedding stage.">
+          <figure class="gallery-item tilt-card reveal" data-category="decor" data-title="Royal Jaimala &amp; Reception Stage" data-desc="Chouhan Decoration — Shaahi velvet chairs, taaza phoolon aur vibrant drapes se saja wedding stage.">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <img src="images/jaimala-stage-real.jpg" alt="Royal Jaimala and Reception Stage" class="pos-stage" loading="lazy" />
             <figcaption>
               <span class="tag">Chouhan Decoration</span>
@@ -168,7 +320,8 @@
             </figcaption>
           </figure>
 
-          <figure class="gallery-item" data-category="dj" data-title="Circular DJ Truss &amp; Purple Beams" data-desc="New Marwadi DJ Event — Round truss lighting rig aur high-energy dance floor sound setup.">
+          <figure class="gallery-item tilt-card reveal" data-category="dj" data-title="Circular DJ Truss &amp; Purple Beams" data-desc="New Marwadi DJ Event — Round truss lighting rig aur high-energy dance floor sound setup.">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <img src="images/dj-truss-purple.jpg" alt="Circular DJ Truss and Purple Beams" loading="lazy" />
             <figcaption>
               <span class="tag">New Marwadi DJ</span>
@@ -176,7 +329,8 @@
             </figcaption>
           </figure>
 
-          <figure class="gallery-item" data-category="decor" data-title="Shaahi Phoolon Ka Entrance Gate" data-desc="Chouhan Decoration — Phoolon, jhoomar aur shaahi red-white drapes se saja grand wedding gate.">
+          <figure class="gallery-item tilt-card reveal" data-category="decor" data-title="Shaahi Phoolon Ka Entrance Gate" data-desc="Chouhan Decoration — Phoolon, jhoomar aur shaahi red-white drapes se saja grand wedding gate.">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <img src="images/floral-gate-real.jpg" alt="Shaahi Phoolon Ka Entrance Gate" class="pos-gate" loading="lazy" />
             <figcaption>
               <span class="tag">Chouhan Decoration</span>
@@ -184,7 +338,8 @@
             </figcaption>
           </figure>
 
-          <figure class="gallery-item" data-category="dj" data-title="Live DJ Console &amp; Golden Truss" data-desc="New Marwadi DJ Event — Sangeet aur shaadi night ke liye live DJ console aur warm gold truss lights.">
+          <figure class="gallery-item tilt-card reveal" data-category="dj" data-title="Live DJ Console &amp; Golden Truss" data-desc="New Marwadi DJ Event — Sangeet aur shaadi night ke liye live DJ console aur warm gold truss lights.">
+            <div class="tilt-glare" aria-hidden="true"></div>
             <img src="images/dj-truss-gold.jpg" alt="Live DJ Console and Golden Truss" loading="lazy" />
             <figcaption>
               <span class="tag">New Marwadi DJ</span>
@@ -193,7 +348,7 @@
           </figure>
         </div>
 
-        <div class="ig-banner">
+        <div class="ig-banner reveal">
           <div>
             <strong>Rozana naye wedding reels aur photos dekhne ke liye follow karein</strong>
             <p>Instagram: @newmarwadi_dj par hamare latest events aur setups dekhein.</p>
@@ -208,7 +363,7 @@
     <!-- Quick Wedding Date Booking Section -->
     <section id="booking" class="section booking-section">
       <div class="container booking-grid">
-        <div class="booking-info">
+        <div class="booking-info reveal">
           <span class="eyebrow">Date Check &amp; Booking</span>
           <h2>Apni Wedding Date Reserve Karein</h2>
           <p>
@@ -222,7 +377,7 @@
           </ul>
         </div>
 
-        <form id="bookingForm" class="booking-form">
+        <form id="bookingForm" class="booking-form reveal" data-delay="120">
           <div class="form-row">
             <label for="custName">Aapka Naam</label>
             <input type="text" id="custName" name="custName" placeholder="e.g. Ramesh Chouhan" required />
@@ -252,7 +407,7 @@
               <label for="eventType">Program</label>
               <select id="eventType" name="eventType">
                 <option value="Shaadi / Wedding">Shaadi / Wedding</option>
-                <option value="Baraat & Sangeet">Baraat &amp; Sangeet</option>
+                <option value="Baraat &amp; Sangeet">Baraat &amp; Sangeet</option>
                 <option value="Reception">Reception</option>
                 <option value="Haldi / Mehndi / Engagement">Haldi / Mehndi / Engagement</option>
               </select>
@@ -313,6 +468,31 @@
       <div class="lb-info">
         <h3 id="lbTitle"></h3>
         <p id="lbDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reel Player Showcase Modal -->
+  <div id="reelModal" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="lightbox-backdrop" id="rmBackdrop"></div>
+    <div class="reel-modal-card">
+      <button type="button" id="rmClose" class="lb-close" aria-label="Close reel">✕</button>
+      <div class="reel-stage">
+        <img id="rmImg" src="" alt="" class="reel-motion-img" />
+        <div class="reel-stage-overlay">
+          <span class="reel-live-pill" id="rmTag">REEL PREVIEW</span>
+          <div class="reel-stage-eq" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+      <div class="rm-body">
+        <h3 id="rmTitle"></h3>
+        <p id="rmDesc"></p>
+        <div class="rm-actions">
+          <button type="button" id="rmBookBtn" class="btn btn-gold">Is Setup Ko Book Karein</button>
+          <a href="https://instagram.com/newmarwadi_dj" target="_blank" rel="noopener noreferrer" class="btn btn-copy">Instagram Reels</a>
+        </div>
       </div>
     </div>
   </div>
